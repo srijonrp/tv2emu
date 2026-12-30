@@ -1,7 +1,7 @@
 name: Build (Linux ARM64)
 
 on: [push, pull_request]
-
+workflow_dispatch:
 jobs:
   build:
     runs-on: [self-hosted, linux, arm64, Raspi]
