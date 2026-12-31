@@ -12,11 +12,13 @@ jobs:
         uses: msys2/setup-msys2@v2
         with:
           msystem: MINGW64
+          update: false
           install: >-
             make
             python3
             pkg-config
             git
+            ninja
             mingw-w64-x86_64-toolchain
             mingw-w64-x86_64-glib2
             mingw-w64-x86_64-pixman
@@ -25,7 +27,7 @@ jobs:
       - name: Build
         shell: msys2 {0}
         run: |
-          ./configure
+          ./configure --target-list=i386-softmmu
           make -j4
 
       - name: Upload artifact
