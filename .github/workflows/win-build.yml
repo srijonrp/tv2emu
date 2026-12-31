@@ -30,7 +30,7 @@ jobs:
         shell: msys2 {0}
         run: |
           git submodule update --init capstone
-          sed -i 's/grep -i mingw/grep -i mingw -e msys2/' capstone/Makefile
+          sed -i 's/grep -i mingw/grep -i -e mingw -e msys2/' capstone/Makefile
           ./configure --target-list=i386-softmmu
           make -j4
 
