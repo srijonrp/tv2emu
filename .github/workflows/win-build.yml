@@ -23,6 +23,7 @@ jobs:
             mingw-w64-x86_64-glib2
             mingw-w64-x86_64-pixman
             mingw-w64-x86_64-SDL2
+            mingw-w64-x86_64-libepoxy
 
       - name: Build
         shell: msys2 {0}
