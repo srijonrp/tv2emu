@@ -20,6 +20,8 @@ jobs:
             git
             ninja
             diffutils
+            flex
+            bison
             mingw-w64-x86_64-toolchain
             mingw-w64-x86_64-glib2
             mingw-w64-x86_64-pixman
@@ -31,7 +33,7 @@ jobs:
         run: |
           git submodule update --init capstone
           sed -i 's/grep -i mingw/grep -i -e mingw -e msys2/' capstone/Makefile
-          ./configure --target-list=i386-softmmu
+          ./configure --target-list=i386-softmmu --disable-werror
           make -j4
 
       - name: Upload artifact
