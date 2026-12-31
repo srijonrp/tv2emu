@@ -19,6 +19,7 @@ jobs:
             pkg-config
             git
             ninja
+            diffutils
             mingw-w64-x86_64-toolchain
             mingw-w64-x86_64-glib2
             mingw-w64-x86_64-pixman
@@ -28,6 +29,8 @@ jobs:
       - name: Build
         shell: msys2 {0}
         run: |
+          git submodule update --init capstone
+          sed -i 's/grep -i mingw/grep -i mingw -e msys2/' capstone/Makefile
           ./configure --target-list=i386-softmmu
           make -j4
 
