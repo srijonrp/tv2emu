@@ -40,4 +40,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: tv2emu-windows
-          path: qemu-system-i386.exe
+          path: i386-softmmu/qemu-system-i386*.exe
